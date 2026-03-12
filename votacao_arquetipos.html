@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Votação de Arquétipos de PR</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f8ff; /* Cor de fundo suave */
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px; /* Largura máxima da infografia */
+            aspect-ratio: 16 / 9; /* Mantém a proporção da imagem */
+            background-image: url('infografia.png'); /* Substitui pelo caminho correto */
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        /* Título da página (opcional, já está na imagem) */
+        h1 {
+            display: none; /* Escondido por padrão, já que está na imagem */
+        }
+
+        /* Estilo para as áreas de votação clicáveis */
+        .vote-zone {
+            position: absolute;
+            width: 3.5%; /* Ajusta a largura da área clicável */
+            height: 6%; /* Ajusta a altura da área clicável */
+            cursor: pointer;
+            border: 2px solid transparent; /* Invisível por padrão */
+            border-radius: 5px;
+            transition: border-color 0.3s ease;
+        }
+
+        /* Mostra a borda ao passar o rato (hover) */
+        .vote-zone:hover {
+            border-color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Estilo para a opção selecionada */
+        .vote-zone.selected {
+            border-color: #ffffff;
+            box-shadow: 0 0 10px #ffffff;
+        }
+
+        /* Esconde o rádio button real */
+        .vote-zone input[type="radio"] {
+            display: none;
+        }
+
+        /* Posicionamento manual para cada arquétipo */
+        /* Coluna da Esquerda */
+        #hero-vote    { top: 29.5%; left: 45.2%; }
+        #mago-vote    { top: 48.5%; left: 45.2%; }
+        #sabio-vote   { top: 67.5%; left: 45.2%; }
+        #rebelde-vote { top: 86.5%; left: 45.2%; }
+
+        /* Coluna da Direita */
+        #amigo-vote     { top: 29.5%; left: 91.5%; }
+        #governante-vote { top: 48.5%; left: 91.5%; }
+        #criador-vote    { top: 67.5%; left: 91.5%; }
+        #explorador-vote { top: 86.5%; left: 91.5%; }
+
+        /* Botão de Enviar */
+        #submit-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.3s ease;
+        }
+
+        #submit-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <form id="voteForm">
+        <label class="vote-zone" id="hero-vote" title="Votar no Herói">
+            <input type="radio" name="archetype" value="heroi">
+        </label>
+        <label class="vote-zone" id="mago-vote" title="Votar no Mago">
+            <input type="radio" name="archetype" value="mago">
+        </label>
+        <label class="vote-zone" id="sabio-vote" title="Votar no Sábio">
+            <input type="radio" name="archetype" value="sabio">
+        </label>
+        <label class="vote-zone" id="rebelde-vote" title="Votar no Rebelde">
+            <input type="radio" name="archetype" value="rebelde">
+        </label>
+
+        <label class="vote-zone" id="amigo-vote" title="Votar no Amigo">
+            <input type="radio" name="archetype" value="amigo">
+        </label>
+        <label class="vote-zone" id="governante-vote" title="Votar no Governante">
+            <input type="radio" name="archetype" value="governante">
+        </label>
+        <label class="vote-zone" id="criador-vote" title="Votar no Criador">
+            <input type="radio" name="archetype" value="criador">
+        </label>
+        <label class="vote-zone" id="explorador-vote" title="Votar no Explorador">
+            <input type="radio" name="archetype" value="explorador">
+        </label>
+
+        <button type="submit" id="submit-btn">Enviar Voto</button>
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById('voteForm');
+    const voteZones = document.querySelectorAll('.vote-zone');
+
+    // Adiciona interatividade visual ao selecionar
+    voteZones.forEach(zone => {
+        zone.addEventListener('click', function() {
+            // Remove a classe 'selected' de todas as zonas
+            voteZones.forEach(z => z.classList.remove('selected'));
+            // Adiciona a classe 'selected' à zona clicada
+            this.classList.add('selected');
+        });
+    });
+
+    // Manipula o envio do formulário
+    form.addEventListener('submit', function(event) {
+        event.preventDefault(); // Impede o recarregamento da página
+
+        const selectedArchetype = form.querySelector('input[name="archetype"]:checked');
+
+        if (selectedArchetype) {
+            const voteValue = selectedArchetype.value;
+            alert(`Obrigado pelo teu voto no arquétipo: ${voteValue.toUpperCase()}!`);
+            // AQUI: Adicionar o código para enviar o voto para o back-end/base de dados
+            
+            // Exemplo de como farias com um serviço fictício:
+            // fetch('/api/votar', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify({ arquétipo: voteValue })
+            // })
+            // .then(response => response.json())
+            // .then(data => alert('Voto registado com sucesso!'))
+            // .catch(error => console.error('Erro:', error));
+
+        } else {
+            alert('Por favor, seleciona um arquétipo antes de enviar.');
+        }
+    });
+</script>
+
+</body>
+</html>
